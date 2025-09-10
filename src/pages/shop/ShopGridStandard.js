@@ -1,14 +1,14 @@
 import { Fragment, useState, useEffect } from "react";
 import Paginator from "react-hooks-paginator";
 import { useSelector } from "react-redux";
-import { useLocation } from "react-router-dom";
+import { useLocation, useParams } from "react-router-dom";
 import { getSortedProducts } from "../../helpers/product";
 import SEO from "../../components/seo";
 import LayoutOne from "../../layouts/LayoutOne";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
 import ShopSidebar from "../../wrappers/product/ShopSidebar";
 import ShopTopbar from "../../wrappers/product/ShopTopbar";
-import ShopProducts from "../../wrappers/product/ShopProducts";
+import ShopProducts from "../../wrappers/product/ShopProductsThreeCol";
 
 const ShopGridStandard = () => {
   const [layout, setLayout] = useState("grid three-column");
@@ -21,15 +21,27 @@ const ShopGridStandard = () => {
   const [currentData, setCurrentData] = useState([]);
   const [sortedProducts, setSortedProducts] = useState([]);
   const [filterdProducts, setfilterdProducts] = useState([]);
+  const [products, setProducts] = useState([]);
 
-  //const { category } = useParams();
-  //     const  products  = useSelector((state) => state.product.products.filter(
-  //     (product) => product.category[0] === category
-  // ));
+  
+  const { category } = useParams();
+  const allProducts = useSelector((state) => state.product.products);
 
   const pageLimit = 100;
   let { pathname } = useLocation();
-  const { products } = useSelector((state) => state.product);
+
+
+  useEffect(() => {
+    if (category) {
+      setProducts(
+        allProducts.filter((product) =>
+          product.category?.includes(category) 
+        )
+      );
+    } else {
+      setProducts(allProducts);
+    }
+  }, [category, allProducts]);
 
   const getLayout = (layout) => {
     setLayout(layout);
@@ -45,17 +57,18 @@ const ShopGridStandard = () => {
     setFilterSortValue(sortValue);
   };
 
+  // ✅ Sorting + pagination whenever products or sort options change
   useEffect(() => {
-    let sortedProducts = getSortedProducts(products, sortType, sortValue);
-    const filterSortedProducts = getSortedProducts(
-      sortedProducts,
+    let sorted = getSortedProducts(products, sortType, sortValue);
+    const filterSorted = getSortedProducts(
+      sorted,
       filterSortType,
       filterSortValue
     );
-    setfilterdProducts(filterSortedProducts);
-    sortedProducts = filterSortedProducts;
-    setSortedProducts(sortedProducts);
-    setCurrentData(sortedProducts.slice(offset, offset + pageLimit));
+
+    setfilterdProducts(filterSorted);
+    setSortedProducts(filterSorted);
+    setCurrentData(filterSorted.slice(offset, offset + pageLimit));
   }, [offset, products, sortType, sortValue, filterSortType, filterSortValue]);
 
   return (
@@ -87,7 +100,7 @@ const ShopGridStandard = () => {
                 />
               </div>
               <div className="col-lg-9 order-1 order-lg-2">
-                {/* shop topbar default */}
+                {/* shop topbar */}
                 <ShopTopbar
                   getLayout={getLayout}
                   getFilterSortParams={getFilterSortParams}
@@ -95,10 +108,10 @@ const ShopGridStandard = () => {
                   sortedProductCount={currentData.length}
                 />
 
-                {/* shop page content default */}
+                {/* shop page content */}
                 <ShopProducts layout={layout} products={currentData} />
 
-                {/* shop product pagination */}
+                {/* pagination */}
                 <div className="pro-pagination-style text-center mt-30">
                   <Paginator
                     totalRecords={sortedProducts.length}

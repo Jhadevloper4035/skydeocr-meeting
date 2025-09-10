@@ -1,8 +1,10 @@
 import PropTypes from "prop-types";
 import clsx from "clsx";
-import ProductgridList from "./ProductGridTen";
+import ProductgridList from "./Product-4-col";
 
 const ShopProducts = ({ products, layout }) => {
+
+
   return (
     <div className="shop-bottom-area mt-35">
       <div className={clsx("row", layout)}>

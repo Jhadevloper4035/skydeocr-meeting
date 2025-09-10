@@ -4,15 +4,16 @@ import { useSelector } from "react-redux";
 import { getProducts } from "../../helpers/product";
 import ProductGridSingleTen from "../../components/product/ProductGridSingleTen";
 
-const ProductGridTen = ({
+const ProductFourCol = ({
   spaceBottomClass,
   colorClass,
   productGridStyleClass,
   category,
   type,
-  limit
+  limit,
+  products
 }) => {
-  const { products } = useSelector((state) => state.product);
+  
   const currency = useSelector((state) => state.currency);
   const { cartItems } = useSelector((state) => state.cart);
   const { wishlistItems } = useSelector((state) => state.wishlist);
@@ -23,7 +24,7 @@ const ProductGridTen = ({
     <Fragment>
       {prods?.map((product) => {
         return (
-          <div className="col-md-6 col-lg-4 col-sm-6" key={product.id}>
+          <div className="col-md-6 col-lg-3 col-sm-6" key={product.id}>
             <ProductGridSingleTen
               spaceBottomClass={spaceBottomClass}
               colorClass={colorClass}
@@ -51,7 +52,7 @@ const ProductGridTen = ({
   );
 };
 
-ProductGridTen.propTypes = {
+ProductFourCol.propTypes = {
   spaceBottomClass: PropTypes.string,
   colorClass: PropTypes.string,
   productGridStyleClass: PropTypes.string,
@@ -61,4 +62,4 @@ ProductGridTen.propTypes = {
 };
 
 
-export default ProductGridTen;
+export default ProductFourCol;

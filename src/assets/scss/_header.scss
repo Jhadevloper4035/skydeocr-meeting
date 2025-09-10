@@ -256,8 +256,8 @@
                 a {
                   font-size: 14px;
                   font-weight: 500;
+                   margin: 0 0 10px;
 
-                  margin: 0 0 10px;
 
                   text-transform: uppercase;
 
@@ -2537,12 +2537,11 @@
 
 
 .main-menu nav ul li ul.mega-menu {
-    top: 100%;
-    left: -500px;
+    top: 110%;
+    left: -380%;
     width: 100vw;
 }
 
 .main-menu nav ul li ul.mega-menu > li {
-
     width: 16.6%;
 }

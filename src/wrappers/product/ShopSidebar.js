@@ -11,14 +11,14 @@ import ShopCategories from "../../components/product/ShopCategories";
 import ShopTag from "../../components/product/ShopTag";
 import ShopFinish from "../../components/product/ShopFinish";
 
-const ShopSidebar = ({ products, getSortParams, sideSpaceClass }) => {
+const ShopSidebar = ({ products, filterdProducts, getSortParams, sideSpaceClass }) => {
   const uniqueCategories = getIndividualCategories(products);
   const uniqueTags = getIndividualTags(products);
-  const uniqueFinishes = getIndividualFinish(products);
+  const uniqueFinishes = getIndividualFinish(filterdProducts);
 
   return (
     <div className={clsx("sidebar-style", sideSpaceClass)}>
-      {/* Search */}
+
       <ShopSearch />
 
       {/* Categories */}
@@ -29,6 +29,7 @@ const ShopSidebar = ({ products, getSortParams, sideSpaceClass }) => {
 
       {/* Finish */}
       <ShopFinish finishs={uniqueFinishes} getSortParams={getSortParams} />
+
     </div>
   );
 };

@@ -7,7 +7,7 @@ import SEO from "../../components/seo";
 import LayoutOne from '../../layouts/LayoutOne';
 import Breadcrumb from '../../wrappers/breadcrumb/Breadcrumb';
 import ShopTopbarFilter from '../../wrappers/product/ShopTopbarFilter';
-import ShopProducts from '../../wrappers/product/ShopProducts';
+import ShopProducts from '../../wrappers/product/ShopProductsFourCol';
 
 const ShopGridFilter = () => {
     const [layout, setLayout] = useState('grid three-column');
@@ -19,6 +19,7 @@ const ShopGridFilter = () => {
     const [currentPage, setCurrentPage] = useState(1);
     const [currentData, setCurrentData] = useState([]);
     const [sortedProducts, setSortedProducts] = useState([]);
+    
     const { products } = useSelector((state) => state.product);
     
 

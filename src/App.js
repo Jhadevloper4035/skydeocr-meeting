@@ -64,16 +64,17 @@ const App = () => {
             <Route path={process.env.PUBLIC_URL + "/"} element={<Home />} />
 
             <Route
-              path={process.env.PUBLIC_URL + "/all-product"}
+              path={process.env.PUBLIC_URL + "/products/"}
               element={<ShopGridStandard />}
             />
+
             <Route
               path={process.env.PUBLIC_URL + "/shop-grid-filter"}
               element={<ShopGridFilter />}
             />
 
             <Route
-              path={process.env.PUBLIC_URL + "/shop-grid-no-sidebar/:tag"}
+              path={process.env.PUBLIC_URL + "/products/:category"}
               element={<ShopGridNoSidebar />}
             />
 
